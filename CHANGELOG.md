@@ -2,6 +2,9 @@
 
 ## Unreleased: in sync with upstream v0.19.0 @ a76612e
 
+### Fixed (from Mike Monan's fix/reinvest-buy-cash, upstream PR #70, 6b036ed)
+- **Cash balance with reinvested buys:** a Buy whose security line is marked reinvest (distribution type 3) was counted as moving no cash, so `accounts balance`, `accounts list`, `net-worth`, statement totals and `accounts recalc-balances` all overstated the account's cash by the cost of every such buy. Brokerage downloads write reinvested distributions this way (the buy's security line holds the cost as `pAmount` and its opposite as `pIncome`, with the dividend as a separate transaction), and Banktivity's own running balance subtracts the cost. `accountAmount` now counts `pAmount` alone for these lines
+
 ### Fixed (from upstream 83e32bb, #67)
 - **Trade balancing line left at 0:** `securities create-trade` / `create_security_trade` and `update-trade --cash-line-amount` / `update_security_trade` wrote the opposite of the cash on the balancing (unknown or category) line, so every trade carried a stray line the size of the trade. Banktivity writes that line as 0 and takes the cash from the security line's amount, so the line and its sync record's `accountAmount` are now 0.
 
