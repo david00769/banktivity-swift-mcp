@@ -17,6 +17,9 @@
 ### Not taken (upstream a76612e)
 - Upstream's v0.19.0 version bump. Its README rewrite and dead-code removal were already taken in v0.18.3.
 
+### Notes
+- Provenance for these four entries, with local commits, is in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) under the 2026-12-14 intake.
+
 ## v1.0.0 (2026-11-16): fork versioning; includes upstream v0.18.0 @ 660cbc3
 
 Same code as v0.18.3. Only the version number changes.

@@ -62,6 +62,21 @@ terms do not apply to them.
 | `securities reset-price-range` | david00769 | upstream PR #44, `92364b6` | Ported from upstream, where it had merged without reaching this fork's `main`; adapted to the capability registry and main-actor guard | `2486469` |
 | Apply the account and category filters in categorization reads | david00769, reported by mattabate | upstream issue #53 | Written against upstream's `main` and offered back; cherry-picked here | `4ebf528` |
 
+## 2026-12-14 intake (unreleased; upstream v0.19.0 @ a76612e)
+
+| Contribution | Author | Source | How taken | Local commit |
+| --- | --- | --- | --- | --- |
+| Leave a trade's balancing line at 0, as Banktivity does | Steve Flinter | upstream `main`, `83e32bb` (issue #67) | Ported: the fork's trade code had diverged too far to cherry-pick; the create and update paths, the sync record and five test checks changed by hand | `65461af` |
+| Count a reinvest-marked buy's amount as cash | Mike Monan | `monan/banktivity-swift-mcp` `fix/reinvest-buy-cash`, `6b036ed` (upstream PR #70) | Cherry-picked; its `CLAUDE.md` note moved to `AGENTS.md` | `a871dcd` |
+| Read the reporting currency in the CLI and add `--reporting-currency` | Mike Monan | `monan/banktivity-swift-mcp` `fix/cli-reporting-currency`, `c9b92fb` (upstream PR #72) | Cherry-picked; its README note moved into this fork's net-worth section | `ff61a52` |
+
+Not taken, on purpose: upstream's fix for #66 (`926ecb5`, the sign of a
+trade's amount). This fork already writes the trade's signed cash to the
+security line and refuses a cash amount with the wrong sign, and upstream's
+version would have replaced that and dropped `--worthless` sales. Upstream's
+v0.19.0 version bump (`a76612e`) was not taken either; its README rewrite and
+dead-code removal were already taken in v0.18.3.
+
 ## Earlier work taken from others
 
 | Contribution | Author | Source | How taken | Local commit |
