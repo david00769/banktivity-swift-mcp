@@ -258,7 +258,7 @@ func registerSecurityTools(
                 "commission": ToolHelpers.property(type: "number", description: "Commission or fee amount"),
                 "symbol": ToolHelpers.property(type: "string", description: "Security ticker symbol"),
                 "security_id": ToolHelpers.property(type: "number", description: "Security ID (alternative to symbol)"),
-                "cash_line_amount": ToolHelpers.property(type: "number", description: "Set the trade cash: the investment account cash line, the balancing line (opposite amount) and the security line amount Banktivity balances use. Positive for sell inflow, negative for buy outflow"),
+                "cash_line_amount": ToolHelpers.property(type: "number", description: "Set the trade cash: the investment account cash line, the balancing line (left at 0, as Banktivity writes trades) and the security line amount Banktivity balances use. Positive for sell inflow, negative for buy outflow"),
                 "basis_only_transfer": ToolHelpers.property(type: "boolean", description: "Validate a zero-cash transfer-in row and update security basis fields without changing cash line items"),
             ],
             required: ["transaction_id"]
@@ -299,7 +299,7 @@ func registerSecurityTools(
     registry.register(
         name: "create_security_trade",
         access: .write,
-        description: "Create a security buy/sell transaction with an investment-account cash line and a balancing unknown/category line. Positive shares create a buy; negative shares create a sell.",
+        description: "Create a security buy/sell transaction with an investment-account cash line and a balancing unknown/category line left at 0, as Banktivity writes trades (cash comes from the security amount). Positive shares create a buy; negative shares create a sell.",
         inputSchema: ToolHelpers.schema(
             properties: [
                 "account_id": ToolHelpers.property(type: "number", description: "Investment account ID"),

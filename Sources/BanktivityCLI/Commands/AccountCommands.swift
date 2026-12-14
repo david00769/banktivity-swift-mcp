@@ -113,11 +113,12 @@ struct Accounts: AsyncParsableCommand {
         static let configuration = CommandConfiguration(abstract: "Calculate net worth (output has `complete` and `excludedAccounts`; a stderr notice is printed when accounts are left out for lack of an exchange rate)")
 
         @OptionGroup var parent: GlobalOptions
+        @OptionGroup var currency: ReportingCurrencyOptions
 
         func run() async throws {
             let path = try BanktivityCLI.resolveVaultPath(vault: parent.vault)
             let container = try BanktivityCLI.createContainer(vaultPath: path)
-            let accounts = AccountRepository(container: container)
+            let accounts = AccountRepository(container: container, reportingCurrency: currency.resolve())
 
             let netWorth = try accounts.getNetWorth()
             if !netWorth.complete {
@@ -263,11 +264,12 @@ struct Accounts: AsyncParsableCommand {
         static let configuration = CommandConfiguration(abstract: "Get vault summary")
 
         @OptionGroup var parent: GlobalOptions
+        @OptionGroup var currency: ReportingCurrencyOptions
 
         func run() async throws {
             let path = try BanktivityCLI.resolveVaultPath(vault: parent.vault)
             let container = try BanktivityCLI.createContainer(vaultPath: path)
-            let accounts = AccountRepository(container: container)
+            let accounts = AccountRepository(container: container, reportingCurrency: currency.resolve())
             let tags = TagRepository(container: container)
 
             let summary = try accounts.getSummary(tagCount: try tags.list().count)

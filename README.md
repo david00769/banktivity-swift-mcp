@@ -70,8 +70,9 @@ A `.bank8` vault is a Core Data store, and Banktivity syncs it through CloudKit.
 
 This is david00769's maintained fork of Steve Flinter's
 [banktivity-swift-mcp](https://github.com/sflinter/banktivity-swift-mcp). It
-has everything upstream has: v1.0.0 is in sync with upstream main as of
-`660cbc3`, which includes upstream's v0.18.0. Fork releases are numbered from
+has everything upstream has that applies to it: `main` is in sync with upstream
+main as of `a76612e`, upstream's v0.19.0 (see the [CHANGELOG](CHANGELOG.md) for
+the one upstream fix the fork already covered its own way). Fork releases are numbered from
 1.0.0 so that their tags never collide with upstream's 0.x releases, and each
 [CHANGELOG](CHANGELOG.md) entry names the upstream version it includes. Upstream has merged most of this fork's work, including sync
 by modification date (2026-11-15), so edits are signalled to Banktivity's sync
@@ -419,13 +420,15 @@ reports:
   cannot pass for the whole. The CLI also prints a warning on stderr.
 
 Choose the currency with `BANKTIVITY_REPORTING_CURRENCY` (an ISO code such as
-`USD`). If it is unset, EUR is used, the label the totals have always carried.
+`USD`), or on the CLI with `--reporting-currency`, which wins over the variable.
+If neither is set, EUR is used, the label the totals have always carried.
 Rates come from the vault's own exchange-rate table: the latest direct rate if
 there is one, otherwise the inverse of the latest reverse rate, otherwise a
 conversion through USD.
 
 ```sh
 BANKTIVITY_REPORTING_CURRENCY=USD banktivity-cli accounts net-worth
+banktivity-cli accounts summary --reporting-currency GBP
 ```
 
 Investment accounts in `accounts list` and `accounts balance` (and their MCP

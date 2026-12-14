@@ -330,7 +330,9 @@ public final class SecurityRepository: BaseRepository, @unchecked Sendable {
 
             let offsetLI = Self.createObject(entityName: "LineItem", in: ctx)
             let offsetLIUUID = Self.generateUUID()
-            offsetLI.setValue((-cashLineItemAmount) as NSNumber, forKey: "pTransactionAmount")
+            // Banktivity leaves a trade's balancing line at 0: the cash comes from the
+            // security line's pAmount, so a non-zero line here is a stray uncategorised amount.
+            offsetLI.setValue(0.0 as NSNumber, forKey: "pTransactionAmount")
             offsetLI.setValue(offsetLIUUID, forKey: "pUniqueID")
             offsetLI.setValue(1.0 as NSNumber, forKey: "pExchangeRate")
             offsetLI.setValue(0.0 as NSNumber, forKey: "pRunningBalance")
@@ -388,12 +390,12 @@ public final class SecurityRepository: BaseRepository, @unchecked Sendable {
             )
             let offsetSyncLI = SyncBlobUpdater.SyncLineItem(
                 accountUUID: info.offsetAccountUUID,
-                accountAmount: -cashLineItemAmount,
+                accountAmount: 0,
                 cleared: false,
                 identifier: info.offsetLineItemUUID,
                 memo: nil,
                 securityLineItem: nil,
-                transactionAmount: -cashLineItemAmount
+                transactionAmount: 0
             )
             updater.createTransactionSyncRecord(
                 transactionUUID: info.txUUID,
@@ -1262,7 +1264,8 @@ public final class SecurityRepository: BaseRepository, @unchecked Sendable {
                     throw ToolError.invalidInput("Cash line repair requires exactly one unknown/category balancing line item")
                 }
                 let offsetLI = offsetCandidates.first!
-                let offsetAmount = -cashLineItemAmount
+                // Banktivity leaves a trade's balancing line at 0 (see createSecurityTrade).
+                let offsetAmount = 0.0
                 li.setValue(cashLineItemAmount as NSNumber, forKey: "pTransactionAmount")
                 offsetLI.setValue(offsetAmount as NSNumber, forKey: "pTransactionAmount")
                 cashSync = CashSyncInfo(

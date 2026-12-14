@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased: in sync with upstream v0.19.0 @ a76612e
+
+### Fixed (from Mike Monan's fix/cli-reporting-currency, upstream PR #72, c9b92fb)
+- **Reporting currency in the CLI:** `accounts net-worth` and `accounts summary` ignored `BANKTIVITY_REPORTING_CURRENCY` (only the MCP server read it) and always reported in EUR. On a vault with no exchange rate to EUR that left out every account and printed a net worth of 0. Both commands now read the variable, and take `--reporting-currency` to override it; an unknown code in the flag is refused as a usage error, and one in the variable falls back to EUR with a warning, as in the MCP server
+
+### Fixed (from Mike Monan's fix/reinvest-buy-cash, upstream PR #70, 6b036ed)
+- **Cash balance with reinvested buys:** a Buy whose security line is marked reinvest (distribution type 3) was counted as moving no cash, so `accounts balance`, `accounts list`, `net-worth`, statement totals and `accounts recalc-balances` all overstated the account's cash by the cost of every such buy. Brokerage downloads write reinvested distributions this way (the buy's security line holds the cost as `pAmount` and its opposite as `pIncome`, with the dividend as a separate transaction), and Banktivity's own running balance subtracts the cost. `accountAmount` now counts `pAmount` alone for these lines
+
+### Fixed (from upstream 83e32bb, #67)
+- **Trade balancing line left at 0:** `securities create-trade` / `create_security_trade` and `update-trade --cash-line-amount` / `update_security_trade` wrote the opposite of the cash on the balancing (unknown or category) line, so every trade carried a stray line the size of the trade. Banktivity writes that line as 0 and takes the cash from the security line's amount, so the line and its sync record's `accountAmount` are now 0.
+
+### Already covered (upstream 926ecb5, #66)
+- Upstream's fix for a buy entered with a positive cost adding cash: the fork already stores the signed cash on the security line's `pAmount` and refuses a cash line whose sign does not match the trade, so its `signedTradeAmount` was not taken.
+
+### Not taken (upstream a76612e)
+- Upstream's v0.19.0 version bump. Its README rewrite and dead-code removal were already taken in v0.18.3.
+
+### Notes
+- Provenance for these four entries, with local commits, is in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) under the 2026-12-14 intake.
+
 ## v1.0.0 (2026-11-16): fork versioning; includes upstream v0.18.0 @ 660cbc3
 
 Same code as v0.18.3. Only the version number changes.
