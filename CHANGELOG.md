@@ -2,6 +2,9 @@
 
 ## Unreleased: in sync with upstream v0.19.0 @ a76612e
 
+### Fixed (from Mike Monan's fix/cli-reporting-currency, upstream PR #72, c9b92fb)
+- **Reporting currency in the CLI:** `accounts net-worth` and `accounts summary` ignored `BANKTIVITY_REPORTING_CURRENCY` (only the MCP server read it) and always reported in EUR. On a vault with no exchange rate to EUR that left out every account and printed a net worth of 0. Both commands now read the variable, and take `--reporting-currency` to override it; an unknown code in the flag is refused as a usage error, and one in the variable falls back to EUR with a warning, as in the MCP server
+
 ### Fixed (from Mike Monan's fix/reinvest-buy-cash, upstream PR #70, 6b036ed)
 - **Cash balance with reinvested buys:** a Buy whose security line is marked reinvest (distribution type 3) was counted as moving no cash, so `accounts balance`, `accounts list`, `net-worth`, statement totals and `accounts recalc-balances` all overstated the account's cash by the cost of every such buy. Brokerage downloads write reinvested distributions this way (the buy's security line holds the cost as `pAmount` and its opposite as `pIncome`, with the dividend as a separate transaction), and Banktivity's own running balance subtracts the cost. `accountAmount` now counts `pAmount` alone for these lines
 
