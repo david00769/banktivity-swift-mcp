@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased: in sync with upstream v0.19.0 @ a76612e
+
+### Fixed (from upstream 83e32bb, #67)
+- **Trade balancing line left at 0:** `securities create-trade` / `create_security_trade` and `update-trade --cash-line-amount` / `update_security_trade` wrote the opposite of the cash on the balancing (unknown or category) line, so every trade carried a stray line the size of the trade. Banktivity writes that line as 0 and takes the cash from the security line's amount, so the line and its sync record's `accountAmount` are now 0.
+
+### Already covered (upstream 926ecb5, #66)
+- Upstream's fix for a buy entered with a positive cost adding cash: the fork already stores the signed cash on the security line's `pAmount` and refuses a cash line whose sign does not match the trade, so its `signedTradeAmount` was not taken.
+
+### Not taken (upstream a76612e)
+- Upstream's v0.19.0 version bump. Its README rewrite and dead-code removal were already taken in v0.18.3.
+
 ## v1.0.0 (2026-11-16): fork versioning; includes upstream v0.18.0 @ 660cbc3
 
 Same code as v0.18.3. Only the version number changes.
