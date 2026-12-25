@@ -2,6 +2,10 @@
 
 ## Unreleased: in sync with upstream v0.19.0 @ a76612e
 
+### Fixed (from vishalhabib99's fix/move-in-cost-basis, upstream PR #73, 527618c)
+- **Cost basis of shares moved in (upstream #68):** `securities holdings` / `get_security_holdings` negated every incoming amount, which is right for a buy (stored negative) but gave a negative basis for Move Shares In and Transfer Shares (stored positive). Those now add their amount to the basis, and a split adds none
+- **`securities adjust --amount` help:** now says the amount is stored with the sign given
+
 ### Fixed (from Mike Monan's fix/cli-reporting-currency, upstream PR #72, c9b92fb)
 - **Reporting currency in the CLI:** `accounts net-worth` and `accounts summary` ignored `BANKTIVITY_REPORTING_CURRENCY` (only the MCP server read it) and always reported in EUR. On a vault with no exchange rate to EUR that left out every account and printed a net worth of 0. Both commands now read the variable, and take `--reporting-currency` to override it; an unknown code in the flag is refused as a usage error, and one in the variable falls back to EUR with a warning, as in the MCP server
 
