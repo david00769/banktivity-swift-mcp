@@ -2,6 +2,9 @@
 
 ## Unreleased: in sync with upstream v0.19.0 @ a76612e
 
+### Fixed (from aasandi's fix/scheduled-effective-date-persistence, upstream PR #74, b6fba58)
+- **Scheduled transaction dates:** creating a schedule, or changing its start date, now writes `pEffectiveDateStart`, the date Banktivity 10.3 shows after a ledger is reopened. Changing the start date also moves the linked recurring transaction's first unprocessed event to that date. This fork also stamps that recurring record as modified, so that Banktivity's sync uploads it
+
 ### Fixed (from vishalhabib99's fix/move-in-cost-basis, upstream PR #73, 527618c)
 - **Cost basis of shares moved in (upstream #68):** `securities holdings` / `get_security_holdings` negated every incoming amount, which is right for a buy (stored negative) but gave a negative basis for Move Shares In and Transfer Shares (stored positive). Those now add their amount to the basis, and a split adds none
 - **`securities adjust --amount` help:** now says the amount is stored with the sign given
@@ -22,7 +25,7 @@
 - Upstream's v0.19.0 version bump. Its README rewrite and dead-code removal were already taken in v0.18.3.
 
 ### Notes
-- Provenance for these four entries, with local commits, is in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) under the 2026-12-14 intake.
+- Provenance for these entries, with local commits, is in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) under the 2026-12-14 and 2027-01-01 intakes.
 
 ## v1.0.0 (2026-11-16): fork versioning; includes upstream v0.18.0 @ 660cbc3
 
