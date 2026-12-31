@@ -100,6 +100,9 @@ public final class ScheduledTransactionRepository: BaseRepository, @unchecked Se
                 // first unprocessed event in sync with the selector dates.
                 if let recurring = Self.relatedObject(schedule, "pRecurringTransaction") {
                     Self.setDate(recurring, "pFirstUnprocessedEventDate", isoString: startDate)
+                    // Its own synced record: without a new modification date
+                    // Banktivity would not upload the change.
+                    Self.setNow(recurring, "pModificationDate")
                 }
             }
             if let nextDate = nextDate { Self.setDate(schedule, "pExternalCalendarNextDate", isoString: nextDate) }

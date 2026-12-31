@@ -38,6 +38,14 @@ struct ScheduledTransactionRepositoryTests {
         #expect(try recurringFirstDate(repository, id: schedule.id) == "2027-03-15")
     }
 
+    private func recurringModified(_ repository: ScheduledTransactionRepository, id: Int) throws -> Double {
+        try repository.performRead { context in
+            let object = try #require(try repository.fetchByPK(entityName: "ScheduledTemplateSelector", pk: id, in: context))
+            let recurring = try #require(BaseRepository.relatedObject(object, "pRecurringTransaction"))
+            return try #require(BaseRepository.dateValue(recurring, "pModificationDate"))
+        }
+    }
+
     @Test("updating start date also updates the effective native start date")
     func updateStoresEffectiveStartDate() throws {
         let vault = try TestVaultHelper.createFreshVault()
@@ -47,9 +55,12 @@ struct ScheduledTransactionRepositoryTests {
             .create(title: "Synthetic scheduled template", amount: 5)
         let repository = ScheduledTransactionRepository(container: vault.container)
         let schedule = try repository.create(templateId: template.id, startDate: "2027-03-15", repeatInterval: 30)
+        let modifiedBefore = try recurringModified(repository, id: schedule.id)
         #expect(try repository.update(scheduleId: schedule.id, startDate: "2027-04-15"))
 
         #expect(try effectiveStartDate(repository, id: schedule.id) == "2027-04-15")
         #expect(try recurringFirstDate(repository, id: schedule.id) == "2027-04-15")
+        // Banktivity uploads a record only when its modification date moves.
+        #expect(try recurringModified(repository, id: schedule.id) > modifiedBefore)
     }
 }
