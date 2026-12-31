@@ -732,7 +732,7 @@ struct Securities: AsyncParsableCommand {
         @Option(name: .long, help: "Transaction title")
         var title: String?
 
-        @Option(name: .long, parsing: .unconditional, help: "Security line amount, which Banktivity counts as the trade cash in balances. For a buy or sell this is the signed cash (negative outflow, positive inflow); on a worthless sale it is only the fee")
+        @Option(name: .long, parsing: .unconditional, help: "Security cost/principal amount, stored with the sign given: negative for a buy, positive for a sell or for the cost basis of shares moved in. For a buy or sell it also moves the account's cash; for a share move, transfer or split it does not. On a worthless sale it is only the fee.")
         var amount: Double?
 
         @Option(name: .long, help: "Movement type. Accepts: \(SecurityRepository.shareMovementTypeNames). Defaults to buy or sell by the sign of --shares")

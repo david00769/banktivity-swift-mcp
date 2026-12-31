@@ -66,7 +66,7 @@ func registerSecurityTools(
                 "date": ToolHelpers.property(type: "string", description: "Date of adjustment in YYYY-MM-DD format"),
                 "transaction_type": ToolHelpers.property(type: "string", description: "Movement type: split-shares, move-shares-in, move-shares-out, transfer-shares, buy, sell. Without it the type is buy or sell by sign, which cannot express a corporate action"),
                 "title": ToolHelpers.property(type: "string", description: "Transaction title/memo"),
-                "amount": ToolHelpers.property(type: "number", description: "Cash amount (negative for buy outflow, positive for sell inflow)"),
+                "amount": ToolHelpers.property(type: "number", description: "Security amount, stored with the sign given: negative for a buy, positive for a sell or for the cost basis of shares moved in. For a buy or sell it also moves the account's cash; for a share move, transfer or split it does not"),
                 "price_per_share": ToolHelpers.property(type: "number", description: "Price per share. Required for a buy or sell unless amount is given (then amount / shares). Never 0: other devices would value the security at 0. For gifted or free shares use transaction_type move-shares-in, which needs no price"),
                 "worthless": ToolHelpers.property(type: "boolean", description: "Record a sale of a worthless security (negative shares) with no price stored, so no device writes a 0 into price history. The amount is then only the fee, never a price"),
             ],
@@ -169,7 +169,7 @@ func registerSecurityTools(
     registry.register(
         name: "get_security_holdings",
         access: .read,
-        description: "Get current security holdings (share positions) across investment accounts. Shows shares held, cost basis, and current market value.",
+        description: "Get current security holdings (share positions) across investment accounts. Shows shares held, cost basis, and current market value. The basis is the sum of what came in (buys, moves and transfers in; a split adds none) and is not reduced by sales.",
         inputSchema: ToolHelpers.schema(properties: [
             "symbol": ToolHelpers.property(type: "string", description: "Security ticker symbol (e.g. AAPL)"),
             "id": ToolHelpers.property(type: "number", description: "Security ID (alternative to symbol)"),

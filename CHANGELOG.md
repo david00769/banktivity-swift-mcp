@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased: in sync with upstream v0.19.0 @ a76612e
+## v1.1.0 (2027-01-01): includes upstream v0.19.0 @ a76612e
+
+### Fixed (from aasandi's fix/scheduled-effective-date-persistence, upstream PR #74, b6fba58)
+- **Scheduled transaction dates:** creating a schedule, or changing its start date, now writes `pEffectiveDateStart`, the date Banktivity 10.3 shows after a ledger is reopened. Changing the start date also moves the linked recurring transaction's first unprocessed event to that date
+
+### Fixed (this fork, on top of #74)
+- **Schedule changes reach other devices:** Banktivity syncs a schedule inside its template's record and the recurring transaction as its own, each found by modification date. Creating, updating or deleting a schedule now stamps the template, and moving the next event stamps the recurring transaction. Read from Banktivity's frameworks; not yet observed in a live sync
+- **`scheduled update --next-date`** / `update_scheduled_transaction` `next_date` now moves the event Banktivity shows, not only the calendar date, and wins over a start date given with it. A start date given alone also updates the reported next date
+- **Help text:** the `create_share_adjustment` amount and the holdings cost basis are described as they work
+
+### Fixed (from vishalhabib99's fix/move-in-cost-basis, upstream PR #73, 527618c)
+- **Cost basis of shares moved in (upstream #68):** `securities holdings` / `get_security_holdings` negated every incoming amount, which is right for a buy (stored negative) but gave a negative basis for Move Shares In and Transfer Shares (stored positive). Those now add their amount to the basis, and a split adds none
+- **`securities adjust --amount` help:** now says the amount is stored with the sign given
 
 ### Fixed (from Mike Monan's fix/cli-reporting-currency, upstream PR #72, c9b92fb)
 - **Reporting currency in the CLI:** `accounts net-worth` and `accounts summary` ignored `BANKTIVITY_REPORTING_CURRENCY` (only the MCP server read it) and always reported in EUR. On a vault with no exchange rate to EUR that left out every account and printed a net worth of 0. Both commands now read the variable, and take `--reporting-currency` to override it; an unknown code in the flag is refused as a usage error, and one in the variable falls back to EUR with a warning, as in the MCP server
@@ -18,7 +30,7 @@
 - Upstream's v0.19.0 version bump. Its README rewrite and dead-code removal were already taken in v0.18.3.
 
 ### Notes
-- Provenance for these four entries, with local commits, is in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) under the 2026-12-14 intake.
+- Provenance for these entries, with local commits, is in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) under the 2026-12-14 and 2027-01-01 intakes.
 
 ## v1.0.0 (2026-11-16): fork versioning; includes upstream v0.18.0 @ 660cbc3
 

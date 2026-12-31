@@ -62,7 +62,14 @@ terms do not apply to them.
 | `securities reset-price-range` | david00769 | upstream PR #44, `92364b6` | Ported from upstream, where it had merged without reaching this fork's `main`; adapted to the capability registry and main-actor guard | `2486469` |
 | Apply the account and category filters in categorization reads | david00769, reported by mattabate | upstream issue #53 | Written against upstream's `main` and offered back; cherry-picked here | `4ebf528` |
 
-## 2026-12-14 intake (unreleased; upstream v0.19.0 @ a76612e)
+## 2027-01-01 intake (v1.1.0; two open upstream pull requests)
+
+| Contribution | Author | Source | How taken | Local commit |
+| --- | --- | --- | --- | --- |
+| Report a positive cost basis for shares moved in | vishalhabib99 | `vishalhabib99/banktivity-swift-mcp` `fix/move-in-cost-basis`, `527618c` (upstream PR #73, issue #68) | Cherry-picked; the `adjust --amount` help keeps this fork's worthless-sale note | `33171ad` |
+| Write the scheduled dates Banktivity 10.3 reads | aasandi | `aasandi/banktivity-swift-mcp` `fix/scheduled-effective-date-persistence`, `b6fba58` (upstream PR #74) | Cherry-picked; follow-ups here stamp the recurring record and the template for sync and let an explicit next date win | `1c83908` |
+
+## 2026-12-14 intake (v1.1.0; upstream v0.19.0 @ a76612e)
 
 | Contribution | Author | Source | How taken | Local commit |
 | --- | --- | --- | --- | --- |

@@ -431,7 +431,8 @@ struct SecurityUpdateTests {
         let accountLine = try #require(lineItems.first { $0.accountId == accountPK })
         let categoryLine = try #require(lineItems.first { $0.accountId == categoryPK })
         #expect(abs(accountLine.amount - 596.06) < 0.000001)
-        #expect(abs(categoryLine.amount + 596.06) < 0.000001)
+        // The balancing line stays at 0, as Banktivity writes it (upstream #67).
+        #expect(categoryLine.amount == 0)
         #expect(accountLine.memo == "provider sell")
 
         let sliRequest = NSFetchRequest<NSManagedObject>(entityName: "SecurityLineItem")
