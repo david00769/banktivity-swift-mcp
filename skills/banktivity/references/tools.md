@@ -894,8 +894,8 @@ Update an existing scheduled transaction.
 {
   "properties": {
     "schedule_id": { "type": "number", "description": "The scheduled transaction ID to update" },
-    "start_date": { "type": "string", "description": "New start date in ISO format" },
-    "next_date": { "type": "string", "description": "New next occurrence date in ISO format" },
+    "start_date": { "type": "string", "description": "New start date in ISO format. Also becomes the next event unless next_date is given; for a schedule already running, give next_date too, or past events can come due again" },
+    "next_date": { "type": "string", "description": "New next event date in ISO format" },
     "repeat_interval": { "type": "number", "description": "New repeat interval" },
     "repeat_multiplier": { "type": "number", "description": "New repeat multiplier" },
     "reminder_days": { "type": "number", "description": "New reminder days" },
@@ -960,7 +960,7 @@ Get price history for a security. Returns prices sorted by date descending.
 ```
 
 ### get_security_holdings
-Get current security holdings (share positions) across investment accounts. Shows shares held, cost basis, and current market value.
+Get current security holdings (share positions) across investment accounts. Shows shares held, cost basis, and current market value. The basis is the sum of what came in (buys, moves and transfers in; a split adds none) and is not reduced by sales.
 
 ```json
 {
@@ -1126,7 +1126,7 @@ Create a share adjustment transaction (e.g. for charges that cancel units, stock
     "shares": { "type": "number", "description": "Number of shares to adjust (negative to reduce)" },
     "date": { "type": "string", "description": "Date of adjustment in YYYY-MM-DD format" },
     "title": { "type": "string", "description": "Transaction title/memo" },
-    "amount": { "type": "number", "description": "Cash amount (negative for buy outflow, positive for sell inflow)" },
+    "amount": { "type": "number", "description": "Security amount, stored with the sign given: negative for a buy, positive for a sell or for the cost basis of shares moved in. For a buy or sell it also moves the account's cash; for a share move, transfer or split it does not" },
     "transaction_type": { "type": "string", "description": "Movement type: split-shares, move-shares-in, move-shares-out, transfer-shares, buy, sell" },
     "price_per_share": { "type": "number", "description": "Price per share; never 0. For gifted or free shares use move-shares-in" },
     "worthless": { "type": "boolean", "description": "Record a sale of a worthless security (negative shares) with no price stored; amount is then only the fee (CLI: --worthless)" }

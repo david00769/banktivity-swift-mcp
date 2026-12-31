@@ -1,9 +1,14 @@
 # Changelog
 
-## Unreleased: in sync with upstream v0.19.0 @ a76612e
+## v1.1.0 (2027-01-01): includes upstream v0.19.0 @ a76612e
 
 ### Fixed (from aasandi's fix/scheduled-effective-date-persistence, upstream PR #74, b6fba58)
-- **Scheduled transaction dates:** creating a schedule, or changing its start date, now writes `pEffectiveDateStart`, the date Banktivity 10.3 shows after a ledger is reopened. Changing the start date also moves the linked recurring transaction's first unprocessed event to that date. This fork also stamps that recurring record as modified, so that Banktivity's sync uploads it
+- **Scheduled transaction dates:** creating a schedule, or changing its start date, now writes `pEffectiveDateStart`, the date Banktivity 10.3 shows after a ledger is reopened. Changing the start date also moves the linked recurring transaction's first unprocessed event to that date
+
+### Fixed (this fork, on top of #74)
+- **Schedule changes reach other devices:** Banktivity syncs a schedule inside its template's record and the recurring transaction as its own, each found by modification date. Creating, updating or deleting a schedule now stamps the template, and moving the next event stamps the recurring transaction. Read from Banktivity's frameworks; not yet observed in a live sync
+- **`scheduled update --next-date`** / `update_scheduled_transaction` `next_date` now moves the event Banktivity shows, not only the calendar date, and wins over a start date given with it. A start date given alone also updates the reported next date
+- **Help text:** the `create_share_adjustment` amount and the holdings cost basis are described as they work
 
 ### Fixed (from vishalhabib99's fix/move-in-cost-basis, upstream PR #73, 527618c)
 - **Cost basis of shares moved in (upstream #68):** `securities holdings` / `get_security_holdings` negated every incoming amount, which is right for a buy (stored negative) but gave a negative basis for Move Shares In and Transfer Shares (stored positive). Those now add their amount to the basis, and a split adds none
